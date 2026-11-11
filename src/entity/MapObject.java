@@ -88,7 +88,7 @@ public abstract class MapObject {
 		int tr = tileMap.getType(topTile, rightTile);
 		int bl = tileMap.getType(bottomTile, leftTile);
 		int br = tileMap.getType(bottomTile, rightTile);
-		System.out.println(topTile + " " + leftTile + " " + rightTile + " " +bottomTile);
+
 		topLeft = tl == Tile.BLOCKED;
 		topRight = tr == Tile.BLOCKED;
 		bottomLeft = bl == Tile.BLOCKED;

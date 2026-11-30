@@ -9,16 +9,30 @@ public class GameStateManager {
 
 	public static final int MENUSTATE = 0;
 	public static final int LEVEL1STATE = 1;
+	public static final int NUM_LEVELS = 6;
 
 	public GameStateManager() {
-
 		gameStates = new ArrayList<GameState>();
-
 		currentState = MENUSTATE;
+		
 		gameStates.add(new MenuState(this));
-		gameStates.add(new Level1State(this));
 
+		LevelData[] levels = {
+			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
+					50, 90, "/Sprites/NPC/owl2.png", 4, 150, 90, new String[] { "Chao ba khi bach khoa!" })
+			};
+		for (LevelData d : levels){
+			gameStates.add(new LevelState(this, d));
+		}
 	}
+
+	public void nextLevel() {
+	if (currentState < NUM_LEVELS) {
+		setState(currentState + 1);
+	} else {
+		setState(MENUSTATE); // finished the game
+	}
+}
 
 	public void setState(int state) {
 		currentState = state;

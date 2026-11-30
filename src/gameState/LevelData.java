@@ -1,6 +1,7 @@
 package gameState;
 
 public class LevelData {
+	//init fields
     public String map, tileset, background;
 	public int playerX, playerY;
 	public String npcSprite;
@@ -34,6 +35,7 @@ public class LevelData {
         return npcSprite != null;
     }
 
+	//props
 	public static class PropData {
 		public String sprite;
 		public int frames, x, y;
@@ -50,6 +52,7 @@ public class LevelData {
 		return this;
 	}
 
+	//next level
 	public LevelData withDoor(int x, int y) {
 		this.hasDoor = true;
 		this.doorX = x;
@@ -58,6 +61,25 @@ public class LevelData {
 	}
 	public LevelData withNpcPortal() {
 		this.npcLeadsToNextLevel = true;
+		return this;
+	}
+
+
+	//enemies
+	public EnemyData[] enemies = new EnemyData[0];
+
+	public static class EnemyData {
+		public int type, x, y;
+
+		public EnemyData(int type, int x, int y) {
+			this.type = type;
+			this.x = x;
+			this.y = y;
+		}
+	}
+
+	public LevelData withEnemies(EnemyData... enemies) {
+		this.enemies = enemies;
 		return this;
 	}
 }

@@ -22,6 +22,7 @@ public class Player extends MapObject {
 	// dash
 	private boolean dashing;
 	private double dashSpeed;
+	private int dashCost;
 
 	// fireball
 	private boolean firing;
@@ -35,6 +36,7 @@ public class Player extends MapObject {
 	private boolean scratching;
 	private int scratchDamage;
 	private int scratchRange;
+	private ArrayList<Enemy> scratchHits = new ArrayList<Enemy>();
 
 	// animations
 	private ArrayList<BufferedImage[]> sprites;
@@ -70,6 +72,7 @@ public class Player extends MapObject {
 		stopJumpSpeed = 0.3;
 
 		dashSpeed = 3.5;
+		dashCost = 10;
 
 		facingRight = true;
 		fireBalls = new ArrayList<FireBall>();
@@ -145,8 +148,10 @@ public class Player extends MapObject {
 	}
 
 	public void setDashing() {
-		if (!isBusy())
+		if (!isBusy() && fire >= dashCost) {
+			fire -= dashCost;
 			dashing = true;
+		}
 	}
 
 	public void setFiring() {
@@ -157,8 +162,53 @@ public class Player extends MapObject {
 	}
 
 	public void setScratching() {
-		if (!isBusy())
+		if (!isBusy()) {
 			scratching = true;
+			scratchHits.clear();
+		}
+	}
+
+	public boolean isDead() {
+		return dead;
+	}
+
+	public void hit(int damage) {
+		if (dead || flinching)
+			return;
+		health -= damage;
+		if (health <= 0) {
+			health = 0;
+			dead = true;
+		}
+		flinching = true;
+		flinchTimer = System.nanoTime();
+	}
+
+	private Rectangle getScratchRectangle() {
+		int rx = facingRight ? (int) x : (int) x - scratchRange;
+		return new Rectangle(rx, (int) y - cheight / 2, scratchRange, cheight);
+	}
+
+	// scratch and fireballs vs. enemies
+	public void checkAttack(ArrayList<Enemy> enemies) {
+		for (Enemy e : enemies) {
+			if (e.isDead())
+				continue;
+
+			if (scratching && !scratchHits.contains(e) && getScratchRectangle().intersects(e.getRectangle())) {
+				scratchHits.add(e);
+				e.hit(scratchDamage);
+			}
+
+			for (FireBall fb : fireBalls) {
+				if (e.isDead())
+					break;
+				if (!fb.isHit() && fb.intersects(e)) {
+					e.hit(fireBallDamage);
+					fb.setHit();
+				}
+			}
+		}
 	}
 
 	private void getNextPosition() {
@@ -200,8 +250,6 @@ public class Player extends MapObject {
 			dx = 0;
 		}
 
-		
-
 		// jumping
 		if (jumping && !falling) {
 			dy = jumpStart;
@@ -237,6 +285,10 @@ public class Player extends MapObject {
 		lastRegenTime = now;
 		fire = Math.min(maxFire, fire + regenPerSecond * seconds);
 		health = Math.min(maxHealth, health + regenPerSecond * seconds);
+
+		if (flinching && (System.nanoTime() - flinchTimer) / 1000000 > 1000) {
+			flinching = false;
+		}
 
 		// check whether the current action has finished
 		if (currentAction == DASHING) {

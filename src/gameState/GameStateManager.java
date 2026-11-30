@@ -22,6 +22,9 @@ public class GameStateManager {
 					50, 90)
 					.withProps(
 						new LevelData.PropData("/Props/hust_gate.png", 1, 245, 210))
+					.withDoor(245, 210),
+			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
+					50, 90, "/Sprites/NPC/owl2.png", 4, 100, 90, new String[] {"Chao ba khi bach khoa!"})
 		};
 		for (LevelData d : levels){
 			gameStates.add(new LevelState(this, d));

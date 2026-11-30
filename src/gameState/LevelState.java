@@ -7,41 +7,42 @@ import entity.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 
-public class Level1State extends GameState {
+public class LevelState extends GameState {
+
+	private final LevelData data;
 
 	private TileMap tileMap;
 	private Background bg;
 	private HUD hud;
-
 	private Player player;
 	private NPC npc;
 	private boolean jHeld, kHeld, lHeld;
 
-	public Level1State(GameStateManager gsm) {
+	public LevelState(GameStateManager gsm, LevelData data) {
 		this.gsm = gsm;
+		this.data = data;
 		init();
 	}
 
 	public void init() {
+		jHeld = kHeld = lHeld = false;
 
 		tileMap = new TileMap(16);
-		tileMap.loadTiles("/Tilesets/sunny_tileset.gif");
-		tileMap.loadMap("/Maps/level1-3.map");
+		tileMap.loadTiles(data.tileset);
+		tileMap.loadMap(data.map);
 		tileMap.setPosition(0, 0);
 		tileMap.setTween(1);
 
-		bg = new Background("/Backgrounds/grassbg1.png", 0.1);
+		bg = new Background(data.background, 0.1);
 
 		player = new Player(tileMap);
-		player.setPosition(50, 90);
+		player.setPosition(data.playerX, data.playerY);
 		hud = new HUD(player);
 
-		npc = new NPC(tileMap, "/Sprites/NPC/owl2.png", 4,
-        new String[] { "Chao ba khi bach khoa!" });
-    	npc.setPosition(150, 90);
-
+		npc = new NPC(tileMap, data.npcSprite, data.npcFrames, data.npcDialogue);
+		npc.setPosition(data.npcX, data.npcY);
 	}
-
+	
 	public void update() {
 		player.update();
 		npc.update();

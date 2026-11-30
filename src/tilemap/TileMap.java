@@ -124,19 +124,14 @@ public class TileMap {
 	}
 
 	public int getType(int row, int col) {
-    if (row < 0 || row >= numRows || col < 0) {
-        return Tile.BLOCKED;
-    }
-
-    if (col >= numCols) {
-        return Tile.NORMAL;
-    }
-
-    int rc = map[row][col];
-    int r = rc / numTilesAcross;
-    int c = rc % numTilesAcross;
-    return tiles[r][c].getType();
-}
+		if (row < 0 || row >= numRows || col < 0 || col >= numCols) {
+			return Tile.BLOCKED;
+		}
+		int rc = map[row][col];
+		int r = rc / numTilesAcross;
+		int c = rc % numTilesAcross;
+		return tiles[r][c].getType();
+	}
 
 	public void setTween(double d) {
 		tween = d;

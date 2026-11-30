@@ -66,6 +66,10 @@ public class FireBall extends MapObject {
 		animation.setDelay(70);
 	}
 
+	public boolean isHit() {
+		return hit;
+	}
+
 	public boolean shouldRemove() {
 		return remove;
 	}

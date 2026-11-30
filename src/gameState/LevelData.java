@@ -7,6 +7,9 @@ public class LevelData {
 	public int npcFrames, npcX, npcY;
 	public String[] npcDialogue;
 	public PropData[] props = new PropData[0];
+	public boolean hasDoor;
+	public int doorX, doorY;
+	public boolean npcLeadsToNextLevel;
 
 	public LevelData(String map, String tileset, String background,
 			int playerX, int playerY,
@@ -44,6 +47,17 @@ public class LevelData {
 	}
 	public LevelData withProps(PropData... props) {
 		this.props = props;
+		return this;
+	}
+
+	public LevelData withDoor(int x, int y) {
+		this.hasDoor = true;
+		this.doorX = x;
+		this.doorY = y;
+		return this;
+	}
+	public LevelData withNpcPortal() {
+		this.npcLeadsToNextLevel = true;
 		return this;
 	}
 }

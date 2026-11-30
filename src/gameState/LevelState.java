@@ -18,7 +18,11 @@ public class LevelState extends GameState {
 	private Player player;
 	private NPC npc;
 	private ArrayList<Prop> props;
-	private boolean jHeld, kHeld, lHeld;
+	private boolean jHeld, kHeld, lHeld, eHeld;
+
+	private boolean confirming;
+	private static final int DOOR_HALF_WIDTH = 16;
+	private static final int DOOR_HEIGHT = 48;
 
 	public LevelState(GameStateManager gsm, LevelData data) {
 		this.gsm = gsm;
@@ -27,7 +31,8 @@ public class LevelState extends GameState {
 	}
 
 	public void init() {
-		jHeld = kHeld = lHeld = false;
+		jHeld = kHeld = lHeld = eHeld = false;
+		confirming = false;
 
 		tileMap = new TileMap(16);
 		tileMap.loadTiles(data.tileset);
@@ -55,6 +60,40 @@ public class LevelState extends GameState {
 			props.add(p);
 		}
 	}
+
+	private boolean isAtDoor() {
+		if (!data.hasDoor)
+			return false;
+		int px = player.getx();
+		int py = player.gety();
+		return Math.abs(px - data.doorX) <= DOOR_HALF_WIDTH
+				&& py >= data.doorY - DOOR_HEIGHT && py <= data.doorY + 8;
+	}
+
+	private void openConfirm() {
+		confirming = true;
+		// stop the player so they don't keep walking behind the box
+		player.setLeft(false);
+		player.setRight(false);
+		player.setDown(false);
+		player.setJumping(false);
+	}
+
+	private void interact() {
+		// NPC has priority
+		if (npc != null && (npc.isTalking() || npc.isNear(player))) {
+			boolean wasTalking = npc.isTalking();
+			npc.interact();
+			// dialogue just finished -> offer the next level
+			if (wasTalking && !npc.isTalking() && data.npcLeadsToNextLevel) {
+				openConfirm();
+			}
+			return;
+		}
+		if (isAtDoor()) {
+			openConfirm();
+		}
+	}
 	
 	public void update() {
 		player.update();
@@ -76,9 +115,43 @@ public class LevelState extends GameState {
 		player.draw(g);
 		if (npc != null) npc.drawDialogueBox(g);
 		hud.draw(g);
+
+		if (confirming) {
+			drawConfirmBox(g);
+		} else if (isAtDoor() && (npc == null || !npc.isTalking())) {
+			// small hint above the player
+			g.setFont(new Font("Arial", Font.BOLD, 11));
+			String hint = "[E] Enter";
+			int sx = player.getx() + tileMap.getx() - 22;
+			int sy = player.gety() + tileMap.gety() - 24;
+			g.setColor(Color.BLACK);
+			g.drawString(hint, sx + 1, sy + 1);
+			g.setColor(Color.WHITE);
+			g.drawString(hint, sx, sy);
+		}
+	}
+
+	private void drawConfirmBox(Graphics2D g) {
+		int bx = 10, by = 180, bw = 300, bh = 50;
+		g.setColor(new Color(0, 0, 0, 200));
+		g.fillRect(bx, by, bw, bh);
+		g.setColor(Color.WHITE);
+		g.drawRect(bx, by, bw, bh);
+		g.setFont(new Font("Arial", Font.PLAIN, 12));
+		g.drawString("Move to the next map?", bx + 8, by + 22);
+		g.drawString("[E] Yes     [Q] No", bx + 8, by + bh - 8);
 	}
 
 	public void keyPressed(int k) {
+		if (confirming) {
+			if (k == KeyEvent.VK_E && !eHeld) {
+				eHeld = true;
+				gsm.nextLevel();
+			} else if (k == KeyEvent.VK_Q) {
+				confirming = false;
+			}
+			return;
+		}
 		if (k == KeyEvent.VK_A)
 			player.setLeft(true);
 		if (k == KeyEvent.VK_D)
@@ -108,13 +181,10 @@ public class LevelState extends GameState {
 			lHeld = true;
 			player.setFiring();
 		}
-		if (k == KeyEvent.VK_E) {
-			if (npc != null && (npc.isTalking() || npc.isNear(player))) {
-				npc.interact();
-			}
-			return;
+		if (k == KeyEvent.VK_E && !eHeld) {
+			eHeld = true;
+			interact();
     	}
-		//if (npc.isTalking()) return;
 	}
 
 	public void keyReleased(int k) {
@@ -141,5 +211,7 @@ public class LevelState extends GameState {
 			kHeld = false;
 		if (k == KeyEvent.VK_L)
 			lHeld = false;
+		if (k == KeyEvent.VK_E)
+			eHeld = false;
 	}
 }

@@ -1,6 +1,7 @@
 package gameState;
 
 import java.util.ArrayList;
+import entity.EnemyFactory;
 
 public class GameStateManager {
 
@@ -28,6 +29,8 @@ public class GameStateManager {
 					.withNpcPortal(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
 					50, 90)
+					.withEnemies(
+						new LevelData.EnemyData(EnemyFactory.ENEMY1, 180, 90))
 		};
 		for (LevelData d : levels){
 			gameStates.add(new LevelState(this, d));

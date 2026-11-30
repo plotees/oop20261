@@ -18,6 +18,7 @@ public class LevelState extends GameState {
 	private Player player;
 	private NPC npc;
 	private ArrayList<Prop> props;
+	private ArrayList<Enemy> enemies;
 	private boolean jHeld, kHeld, lHeld, eHeld;
 
 	private boolean confirming;
@@ -58,6 +59,13 @@ public class LevelState extends GameState {
 			Prop p = new Prop(tileMap, pd.sprite, pd.frames);
 			p.setPosition(pd.x, pd.y);
 			props.add(p);
+		}
+
+		enemies = new ArrayList<Enemy>();
+		for (LevelData.EnemyData ed : data.enemies) {
+			Enemy e = EnemyFactory.create(ed.type, tileMap);
+			e.setPosition(ed.x, ed.y);
+			enemies.add(e);
 		}
 	}
 
@@ -102,6 +110,21 @@ public class LevelState extends GameState {
 			npc.update();
 			if (npc.isTalking()) npc.faceTowards(player);
 		}
+
+		for (int i = enemies.size() - 1; i >= 0; i--) {
+			Enemy e = enemies.get(i);
+			e.update(player);
+			if (e.shouldRemove())
+				enemies.remove(i);
+		}
+		player.checkAttack(enemies);
+
+		// player died: restart the level
+		if (player.isDead()) {
+			init();
+			return;
+		}
+
 		tileMap.setPosition(GamePanel.WIDTH / 2 - player.getx(), GamePanel.HEIGHT / 2 - player.gety());
 
 		//System.out.println("Player position: (" + player.getx() + ", " + player.gety() + ")");
@@ -111,6 +134,7 @@ public class LevelState extends GameState {
 		bg.draw(g);
 		tileMap.draw(g);
 		for (Prop p : props) p.draw(g);
+		for (Enemy e : enemies) e.draw(g);
 		if (npc != null) npc.draw(g);
 		player.draw(g);
 		if (npc != null) npc.drawDialogueBox(g);

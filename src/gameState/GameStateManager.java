@@ -20,12 +20,12 @@ public class GameStateManager {
 
 		LevelData[] levels = {
 			new LevelData("/Maps/level1-1.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 90)
+					50, 190)
 					.withProps(
 						new LevelData.PropData("/Props/hust_gate.png", 1, 245, 210))
-					.withDoor(245, 210),
+					.withDoor(245, 180),
 			new LevelData("/Maps/level1-2.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 90, "/Sprites/NPC/owl2.png", 4, 100, 90, new String[] {"Khong danh het quai thi dung co noi chuyen voi toi!"})
+					50, 190, "/Sprites/NPC/owl2.png", 4, 100, 190, new String[] {"Khong lam het bai thi dung co gap toi!"})
 					.withEnemies(
 						new LevelData.EnemyData(EnemyFactory.ENEMY1, 200, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY1, 380, 90),
@@ -41,10 +41,10 @@ public class GameStateManager {
 					)
 					.withNpcPortalRequiresAllEnemiesDead(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 90, "/Sprites/NPC/npc_rabbit.png", 4, 300, 90, new String[] {"H-hi... I'm Tylieu Hoost"})
+					60, 190, "/Sprites/NPC/npc_rabbit.png", 4, 170, 190, new String[] {"H-hi... I'm Tylieu Hoost"})
 					.withNpcPortal(),
 			new LevelData("/Maps/level1-4.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 90, "/Sprites/NPC/npc_elephant.png", 4, 300, 90, new String[] {"Sup vro they call me Chadar Bakuar"})
+					50, 190, "/Sprites/NPC/npc_elephant.png", 4, 100, 190, new String[] {"Sup vro they call me Chadar Bakuar"})
 			
 		};
 		for (LevelData d : levels){

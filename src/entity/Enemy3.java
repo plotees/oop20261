@@ -51,7 +51,7 @@ public class Enemy3 extends Enemy {
 		flying = true; // no gravity
 		moveSpeed = 1.0;
 
-		health = maxHealth = 30;
+		health = maxHealth = 50;
 		attackDamage = 8; // fireball damage
 
 		sightRange = 180;

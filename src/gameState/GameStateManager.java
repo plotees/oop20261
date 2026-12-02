@@ -19,23 +19,29 @@ public class GameStateManager {
 		gameStates.add(new MenuState(this));
 
 		LevelData[] levels = {
-			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
+			new LevelData("/Maps/level1-1.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
 					50, 90)
 					.withProps(
 						new LevelData.PropData("/Props/hust_gate.png", 1, 245, 210))
 					.withDoor(245, 210),
-			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
+			new LevelData("/Maps/level1-2.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
 					50, 90, "/Sprites/NPC/owl2.png", 4, 100, 90, new String[] {"Hello! I'm Houter Hocktup"})
-					.withNpcPortal(),
-			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 90, "/Sprites/NPC/npc_rabbit.png", 4, 300, 90, new String[] {"H-hi... I'm Tylieu Hoost"})
 					.withEnemies(
-						new LevelData.EnemyData(EnemyFactory.ENEMY1, 180, 90),
-						new LevelData.EnemyData(EnemyFactory.ENEMY2, 260, 90),
-						new LevelData.EnemyData(EnemyFactory.ENEMY3, 220, 50)
+						new LevelData.EnemyData(EnemyFactory.ENEMY1, 200, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY1, 380, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY2, 250, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY2, 170, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY2, 400, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 220, 50),
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 340, 30),
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 360, 40),
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 400, 20)
 					)
 					.withNpcPortal(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
+					50, 90, "/Sprites/NPC/npc_rabbit.png", 4, 300, 90, new String[] {"H-hi... I'm Tylieu Hoost"})
+					.withNpcPortal(),
+			new LevelData("/Maps/level1-4.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
 					50, 90, "/Sprites/NPC/npc_elephant.png", 4, 300, 90, new String[] {"Sup vro they call me Chadar Bakuar"})
 			
 		};

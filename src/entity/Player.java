@@ -28,7 +28,7 @@ public class Player extends MapObject {
 	private boolean firing;
 	private int fireCost;
 	private int fireBallDamage;
-	private double regenPerSecond = 2;
+	private double regenPerSecond = 1;
 	private long lastRegenTime;
 	private ArrayList<FireBall> fireBalls;
 
@@ -68,7 +68,7 @@ public class Player extends MapObject {
 		stopSpeed = 0.4;
 		fallSpeed = 0.15;
 		maxFallSpeed = 4.0;
-		jumpStart = -5.5;
+		jumpStart = -4.0;
 		stopJumpSpeed = 0.3;
 
 		dashSpeed = 3.5;

@@ -94,7 +94,8 @@ public class LevelState extends GameState {
 			boolean wasTalking = npc.isTalking();
 			npc.interact();
 			// dialogue just finished -> offer the next level
-			if (wasTalking && !npc.isTalking() && data.npcLeadsToNextLevel) {
+			if (wasTalking && !npc.isTalking() && data.npcLeadsToNextLevel
+					&& (!data.npcRequiresAllEnemiesDead || gsm.getAliveEnemyCount() == 0)) {
 				openConfirm();
 			}
 			return;
@@ -129,6 +130,16 @@ public class LevelState extends GameState {
 		tileMap.setPosition(GamePanel.WIDTH / 2 - player.getx(), GamePanel.HEIGHT / 2 - player.gety());
 
 		//System.out.println("Player position: (" + player.getx() + ", " + player.gety() + ")");
+	}
+
+	public int getAliveEnemyCount() {
+		int aliveCount = 0;
+		for (Enemy enemy : enemies) {
+			if (!enemy.isDead()) {
+				aliveCount++;
+			}
+		}
+		return aliveCount;
 	}
 
 	public void draw(Graphics2D g) {

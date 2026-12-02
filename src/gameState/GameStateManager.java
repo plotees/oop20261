@@ -25,19 +25,21 @@ public class GameStateManager {
 						new LevelData.PropData("/Props/hust_gate.png", 1, 245, 210))
 					.withDoor(245, 210),
 			new LevelData("/Maps/level1-2.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 90, "/Sprites/NPC/owl2.png", 4, 100, 90, new String[] {"Hello! I'm Houter Hocktup"})
+					50, 90, "/Sprites/NPC/owl2.png", 4, 100, 90, new String[] {"Khong danh het quai thi dung co noi chuyen voi toi!"})
 					.withEnemies(
 						new LevelData.EnemyData(EnemyFactory.ENEMY1, 200, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY1, 380, 90),
-						new LevelData.EnemyData(EnemyFactory.ENEMY2, 250, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY1, 450, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY2, 170, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY2, 250, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY2, 400, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 220, 50),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 340, 30),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 360, 40),
-						new LevelData.EnemyData(EnemyFactory.ENEMY3, 400, 20)
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 400, 20),
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 500, 50)
 					)
-					.withNpcPortal(),
+					.withNpcPortalRequiresAllEnemiesDead(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
 					50, 90, "/Sprites/NPC/npc_rabbit.png", 4, 300, 90, new String[] {"H-hi... I'm Tylieu Hoost"})
 					.withNpcPortal(),
@@ -61,6 +63,13 @@ public class GameStateManager {
 	public void setState(int state) {
 		currentState = state;
 		gameStates.get(currentState).init();
+	}
+
+	public int getAliveEnemyCount() {
+		if (currentState < LEVEL1STATE || !(gameStates.get(currentState) instanceof LevelState)) {
+			return 0;
+		}
+		return ((LevelState) gameStates.get(currentState)).getAliveEnemyCount();
 	}
 
 	public void update() {

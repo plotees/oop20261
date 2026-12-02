@@ -11,6 +11,7 @@ public class LevelData {
 	public boolean hasDoor;
 	public int doorX, doorY;
 	public boolean npcLeadsToNextLevel;
+	public boolean npcRequiresAllEnemiesDead;
 
 	public LevelData(String map, String tileset, String background,
 			int playerX, int playerY,
@@ -61,6 +62,11 @@ public class LevelData {
 	}
 	public LevelData withNpcPortal() {
 		this.npcLeadsToNextLevel = true;
+		return this;
+	}
+	public LevelData withNpcPortalRequiresAllEnemiesDead() {
+		this.npcLeadsToNextLevel = true;
+		this.npcRequiresAllEnemiesDead = true;
 		return this;
 	}
 

@@ -1,0 +1,106 @@
+package gameState;
+
+public class LevelData {
+	//init fields
+    public String map, tileset, background;
+	public int playerX, playerY;
+	public String npcSprite;
+	public int npcFrames, npcX, npcY;
+	public String[] npcDialogue;
+	public PropData[] props = new PropData[0];
+	public boolean hasDoor;
+	public int doorX, doorY;
+	public boolean npcLeadsToNextLevel;
+	public boolean npcRequiresAllEnemiesDead;
+	public boolean hasLever;
+	public int leverX, leverY;
+	public String leverQuestion;
+	public boolean leverAnswer;
+
+	public LevelData(String map, String tileset, String background,
+			int playerX, int playerY,
+			String npcSprite, int npcFrames, int npcX, int npcY, String[] npcDialogue) {
+		this.map = map;
+		this.tileset = tileset;
+		this.background = background;
+		this.playerX = playerX;
+		this.playerY = playerY;
+		this.npcSprite = npcSprite;
+		this.npcFrames = npcFrames;
+		this.npcX = npcX;
+		this.npcY = npcY;
+		this.npcDialogue = npcDialogue;
+    }
+	//no npc leveldata
+	public LevelData(String map, String tileset, String background,
+            int playerX, int playerY) {
+        this(map, tileset, background, playerX, playerY, null, 0, 0, 0, null);
+    }
+	public boolean hasNpc() {
+        return npcSprite != null;
+    }
+
+	//props
+	public static class PropData {
+		public String sprite;
+		public int frames, x, y;
+
+		public PropData(String sprite, int frames, int x, int y) {
+			this.sprite = sprite;
+			this.frames = frames;
+			this.x = x;
+			this.y = y;
+		}
+	}
+	public LevelData withProps(PropData... props) {
+		this.props = props;
+		return this;
+	}
+
+	//next level
+	public LevelData withDoor(int x, int y) {
+		this.hasDoor = true;
+		this.doorX = x;
+		this.doorY = y;
+		return this;
+	}
+	public LevelData withNpcPortal() {
+		this.npcLeadsToNextLevel = true;
+		return this;
+	}
+	public LevelData withNpcPortalRequiresAllEnemiesDead() {
+		this.npcLeadsToNextLevel = true;
+		this.npcRequiresAllEnemiesDead = true;
+		return this;
+	}
+	public LevelData withLever(int x, int y) {
+		return withLever(x, y, "Question", true);
+	}
+	public LevelData withLever(int x, int y, String question, boolean answer) {
+		this.hasLever = true;
+		this.leverX = x;
+		this.leverY = y;
+		this.leverQuestion = question;
+		this.leverAnswer = answer;
+		return this;
+	}
+
+
+	//enemies
+	public EnemyData[] enemies = new EnemyData[0];
+
+	public static class EnemyData {
+		public int type, x, y;
+
+		public EnemyData(int type, int x, int y) {
+			this.type = type;
+			this.x = x;
+			this.y = y;
+		}
+	}
+
+	public LevelData withEnemies(EnemyData... enemies) {
+		this.enemies = enemies;
+		return this;
+	}
+}

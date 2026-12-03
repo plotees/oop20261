@@ -39,9 +39,7 @@ public class GameStateManager {
 						new LevelData.EnemyData(EnemyFactory.ENEMY2, 400, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 220, 50),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 340, 30),
-						new LevelData.EnemyData(EnemyFactory.ENEMY3, 360, 40),
-						new LevelData.EnemyData(EnemyFactory.ENEMY3, 400, 20),
-						new LevelData.EnemyData(EnemyFactory.ENEMY3, 500, 50)
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 360, 40)
 					)
 					.withNpcPortalRequiresAllEnemiesDead(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",

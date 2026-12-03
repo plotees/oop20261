@@ -20,10 +20,14 @@ public class GameStateManager {
 
 		LevelData[] levels = {
 			new LevelData("/Maps/level1-1.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
-					50, 190)
+					1600, 50) //50, 240
 					.withProps(
-						new LevelData.PropData("/Props/hust_gate.png", 1, 245, 210))
-					.withDoor(245, 180),
+						new LevelData.PropData("/Props/hust_gate.png", 1, 2800, 288)
+					)
+					.withEnemies(
+						new LevelData.EnemyData(EnemyFactory.ENEMY2, 1184, 192)
+					)
+					.withDoor(2800, 272),
 			new LevelData("/Maps/level1-2.map", "/Tilesets/sunny_tileset.gif", "/Backgrounds/grassbg1.png",
 					50, 190, "/Sprites/NPC/owl2.png", 4, 100, 190, new String[] {"Khong lam het bai thi dung co gap toi!"})
 					.withEnemies(

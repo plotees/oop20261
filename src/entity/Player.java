@@ -34,6 +34,7 @@ public class Player extends MapObject {
 
 	// scratch
 	private boolean scratching;
+	private int scratchCost;
 	private int scratchDamage;
 	private int scratchRange;
 	private ArrayList<Enemy> scratchHits = new ArrayList<Enemy>();
@@ -84,8 +85,9 @@ public class Player extends MapObject {
 		fireBallDamage = 5;
 		lastRegenTime = System.nanoTime();
 
+		scratchCost = 1;
 		scratchDamage = 8;
-		scratchRange = 40;
+		scratchRange = 20;
 
 		// load sprites
 		try {
@@ -162,7 +164,8 @@ public class Player extends MapObject {
 	}
 
 	public void setScratching() {
-		if (!isBusy()) {
+		if (!isBusy() && fire >= scratchCost) {
+			fire -= scratchCost;
 			scratching = true;
 			scratchHits.clear();
 		}

@@ -26,17 +26,17 @@ public class Boss extends Enemy {
 	private static final int SPRITE_Y_OFFSET = 10;
 
 	// stats (enraged = x2 on damage, speeds and attack rate)
-	private static final int MAX_HEALTH = 250;
+	private static final int MAX_HEALTH = 300;
 	private static final double MOVE_SPEED = 1.0;
 	private static final double DASH_SPEED = 5;
 	private static final double FIRE_SPEED = 3;
-	private static final int SLASH_DAMAGE = 20;
-	private static final int DASH_DAMAGE = 15;
-	private static final int SHOOT_DAMAGE = 12;
+	private static final int SLASH_DAMAGE = 10;
+	private static final int DASH_DAMAGE = 10;
+	private static final int SHOOT_DAMAGE = 8;
 
 	// cooldowns in ms (divided by 2 when enraged)
 	private static final long SLASH_COOLDOWN = 1000;
-	private static final long DASH_COOLDOWN = 3000;
+	private static final long DASH_COOLDOWN = 5000;
 	private static final long SHOOT_COOLDOWN = 500;
 	private static final long FLINCH_GUARD = 700; // min ms between DAMAGE animations
 

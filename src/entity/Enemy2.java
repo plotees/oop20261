@@ -31,7 +31,7 @@ public class Enemy2 extends Enemy {
 		fallSpeed = 0.15;
 		maxFallSpeed = 4.0;
 
-		health = maxHealth = 60;
+		health = maxHealth = 150;
 		attackDamage = 12;
 
 		// ms per frame, per action: IDLE, MOVE, DASH_ATTACK, DAMAGE, PERISH

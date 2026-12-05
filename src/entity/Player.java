@@ -29,7 +29,7 @@ public class Player extends MapObject {
 	private int fireCost;
 	private int fireBallDamage;
 	private double healthRegenPerSecond = 2;
-	private double fireRegenPerSecond = 6;
+	private double fireRegenPerSecond = 5;
 	private long lastRegenTime;
 	private ArrayList<FireBall> fireBalls;
 
@@ -78,12 +78,12 @@ public class Player extends MapObject {
 		//main indexes
 		health = maxHealth = 100;
 		fire = maxFire = 100;
-		fireCost = 20;
+		fireCost = 10;
 		dashCost = 10;
-		fireBallDamage = 12;
+		fireBallDamage = 20;
 		scratchCost = 1;
 		scratchDamage = 10;
-		scratchRange = 20;
+		scratchRange = 25;
 
 		//misc
 		facingRight = true;

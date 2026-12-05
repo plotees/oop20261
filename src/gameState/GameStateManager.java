@@ -9,7 +9,7 @@ public class GameStateManager {
 	private int currentState;
 
 	public static final int MENUSTATE = 0;
-	public static final int LEVEL1STATE = 1;
+	public static final int LEVEL1STATE = 5;
 	public static final int NUM_LEVELS = 10;
 
 	public GameStateManager() {
@@ -38,32 +38,33 @@ public class GameStateManager {
 					)
 					.withDoor(300, 210),
 			new LevelData("/Maps/level1-1.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/lvl2_bg.png",
-					30, 250, "/Sprites/NPC/owl2.png", 4, 100, 250, new String[] {"Chào cậu!"})
+					30, 250, "/Sprites/NPC/owl2.png", 4, 2800, 250, new String[] {"Hello! I'm Duowlingo!"})
+					.withEnemies(
+						new LevelData.EnemyData(EnemyFactory.ENEMY2, 1200, 150)
+					)
 					.withNpcPortal(),
 			new LevelData("/Maps/level1-2.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/grassbg1.png",
-					50, 190, "/Sprites/NPC/npc_rabbit.png", 4, 100, 190, new String[] {"Beat all the enemies please!"})
+					50, 190, "/Sprites/NPC/npc_rabbit.png", 4, 100, 190, new String[] {"Chadak Baka will not see you if you doesn't beat all enemies"})
 					.withEnemies(
-						new LevelData.EnemyData(EnemyFactory.ENEMY1, 200, 90),
-						new LevelData.EnemyData(EnemyFactory.ENEMY1, 380, 90),
+						new LevelData.EnemyData(EnemyFactory.ENEMY1, 200, 90)
+						/*new LevelData.EnemyData(EnemyFactory.ENEMY1, 380, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY1, 450, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY2, 170, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY2, 250, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY2, 400, 90),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 220, 50),
 						new LevelData.EnemyData(EnemyFactory.ENEMY3, 340, 30),
-						new LevelData.EnemyData(EnemyFactory.ENEMY3, 360, 40)
+						new LevelData.EnemyData(EnemyFactory.ENEMY3, 360, 40)*/
 					)
-					.withNpcPortal(),
-					//.withNpcPortalRequiresAllEnemiesDead(),
+					.withNpcPortalRequiresAllEnemiesDead(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/grassbg1.png",
 					60, 190, "/Sprites/NPC/npc_elephant.png", 4, 170, 220, new String[] {"H-hi... I'm Tylieu Hoost"})
 					.withLever(128, 192, "Question 1?", true)
 					.withLever(320, 192, "Question 2?", false)
 					.withLever(160, 48, "Question 3?", true)
-					.withNpcPortal(),
-					//.withNpcPortalRequiresAllLeversOn(),
-			new LevelData("/Maps/level1-0.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/grassbg1.png",
-					50, 190, "/Sprites/NPC/owl2.png", 4, 100, 190, new String[] {"boss time.,.,"})
+					.withNpcPortalRequiresAllLeversOn(),
+			new LevelData("/Maps/level1-5.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/grassbg1.png",
+					50, 190, "/Sprites/NPC/owl2.png", 4, 100, 190, new String[] {"It's Giai Tich time!"})
 					.withNpcPortal(),
 			new LevelData("/Maps/level1-4.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/grassbg1.png",
 					50, 90)

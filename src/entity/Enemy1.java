@@ -17,7 +17,7 @@ public class Enemy1 extends Enemy {
 		fallSpeed = 0.15;
 		maxFallSpeed = 4.0;
 
-		health = maxHealth = 40;
+		health = maxHealth = 100;
 		attackDamage = 10;
 		attackCooldown = 1200;
 	}

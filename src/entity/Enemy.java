@@ -21,7 +21,7 @@ public abstract class Enemy extends MapObject {
 	private static final HashMap<String, BufferedImage> cache = new HashMap<String, BufferedImage>();
 
 	protected BufferedImage[][] sprites; // [action][frame]
-	protected long[] delays = { 150, 120, 80, 100, 120 }; // ms per frame, per action
+	protected long[] delays = { 150, 120, 80, 25, 120 }; // ms per frame, per action
 
 	// stats: subclasses override these in their constructor
 	protected int health;
@@ -35,7 +35,7 @@ public abstract class Enemy extends MapObject {
 	protected double sightRange = 120; // horizontal distance at which it notices the player
 	protected double sightHeight = 40; // vertical tolerance
 	protected double attackRange = 28; // distance at which it starts a slash
-	protected int slashRange = 36; // reach of the slash hitbox
+	protected int slashRange = 25; // reach of the slash hitbox
 	protected int slashHitFrame = 3; // slash frame on which damage is applied
 	protected long attackCooldown = 1000; // ms between slashes
 

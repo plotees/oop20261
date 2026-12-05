@@ -51,7 +51,7 @@ public class MenuState extends GameState {
 		// draw title
 		g.setColor(titleColor);
 		g.setFont(titleFont);
-		g.drawString("2D Platformer", 80, 70);
+		g.drawString("BAKI BAKA!", 80, 70);
 
 		// draw menu options
 		g.setFont(font);

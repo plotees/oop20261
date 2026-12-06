@@ -149,7 +149,10 @@ public class Sound {
 	}
 
 	public static void main(String args[]) throws Exception {
-		URL url1 = new URL("/Music/soundtrack.wav");
+		URL url1 = Sound.class.getResource("/Music/player_claw.m4a");
+		if (url1 == null) {
+			throw new IOException("Missing sound resource: /Music/player_claw.m4a");
+		}
 		Sound soundtrack = new Sound(url1);
 		soundtrack.play();
 		soundtrack.loop();

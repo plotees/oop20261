@@ -42,9 +42,9 @@ public class MenuState extends GameState {
 
 	public void init() {
 		if (menuMusic == null) {
-			URL resource = getClass().getResource("/Music/background_music_happy.wav");
+			URL resource = getClass().getResource("/Music/background_music_happy.m4a");
 			if (resource == null) {
-				throw new IllegalStateException("Missing menu soundtrack: /Music/background_music_happy.wav");
+				throw new IllegalStateException("Missing menu soundtrack: /Music/background_music_happy.m4a");
 			}
 			try {
 				menuMusic = new Sound(resource);

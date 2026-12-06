@@ -75,14 +75,14 @@ public class LevelState extends GameState {
 
 		bg = new Background(data.background, 0.1);
 
-		clawSound = loadSound("/Music/player_claw.wav");
-		dashSound = loadSound("/Music/player_dash.wav");
-		playerFireballSound = loadSound("/Music/player_fireball.wav");
-		playerHurtSound = loadSound("/Music/player_hurt.wav");
-		enemy1SlashSound = loadSound("/Music/ghost_slash.wav");
-		enemy2SlashSound = loadSound("/Music/book_attack.wav");
-		enemy3FireballSound = loadSound("/Music/bird_fireball.wav");
-		dialogueSound = loadSound("/Music/game-text-dialogue-sound-effect.wav");
+		clawSound = loadSound("/Music/player_claw.m4a");
+		dashSound = loadSound("/Music/player_dash.m4a");
+		playerFireballSound = loadSound("/Music/player_fireball.m4a");
+		playerHurtSound = loadSound("/Music/player_hurt.m4a");
+		enemy1SlashSound = loadSound("/Music/ghost_slash.m4a");
+		enemy2SlashSound = loadSound("/Music/book_attack.m4a");
+		enemy3FireballSound = loadSound("/Music/bird_fireball.m4a");
+		dialogueSound = loadSound("/Music/game-text-dialogue-sound-effect.m4a");
 
 		player = new Player(tileMap);
 		player.setSoundEffects(playerFireballSound, playerHurtSound);

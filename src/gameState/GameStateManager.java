@@ -42,7 +42,7 @@ public class GameStateManager {
 					30, 250, "/Sprites/NPC/owl2.png", 4, 100, 250, new String[] {"Chào cậu!", "Cậu mới vào trường đúng không?", "Nghe nói ở cuối map sẽ có thứ cậu cần...", "Lấy rồi mang lại cho tớ nhé!"})
 					.withItem("/Props/book1.png", "Giải tích 1", 2700, 288)
 					.withCompletionDialogue("Giỏi quá! Cậu tìm được rồi", "Đến màn tiếp theo thôi!")
-					.addSound("/Music/backround_music_normal.wav"),
+					.addSound("/Music/backround_music_normal.m4a"),
 					//.withNpcPortal(),
 			new LevelData("/Maps/level1-2.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/lvl3_bg.png",
 					50, 190, "/Sprites/NPC/npc_rabbit.png", 4, 100, 190, new String[] {"Ngoài kia nhiều quái quá!", "Cậu có thể xử lý chúng không?", "Tớ sẽ trả công cho cậu..."})
@@ -60,7 +60,7 @@ public class GameStateManager {
 					.withNpcPortalRequiresAllEnemiesDead()
 					.withNpcReward("/Props/book2.png", "Giải tích 2")
 					.withCompletionDialogue("Cậu bá khí vậy!!", "Cho cậu nè")
-					.addSound("/Music/backround_music_normal.wav"),
+					.addSound("/Music/backround_music_normal.m4a"),
 					//.withNpcPortal(),
 			new LevelData("/Maps/level1-3.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/lvl4_bgg.png",
 					60, 190, "/Sprites/NPC/npc_elephant.png", 4, 170, 220, new String[] {"Web đăng kí tín lại bị sập rồi", "Không biết giải quyết như nào đây...", "Cậu làm được không?"})
@@ -70,7 +70,7 @@ public class GameStateManager {
 					.withNpcPortalRequiresAllLeversOn()
 					.withNpcReward("/Props/book3.png", "Giải tích 3")
 					.withCompletionDialogue("Ấu mài gót!", "Ôi không hết lớp đại cương rồi :(", "Thôi thì tớ cũng cảm ơn, tớ nghĩ cậu sẽ cần thứ này")
-					.addSound("/Music/backround_music_lowhealth.wav"),
+					.addSound("/Music/backround_music_lowhealth.m4a"),
 					//.withNpcPortal(),
 			new LevelData("/Maps/level1-0.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/lvl4_bgg.png",
 					50, 190, "/Sprites/NPC/npc_mr_turtle.png", 4, 100, 190, new String[] {"Chào em, thầy là thầy rùa", "Thầy đã theo dõi hành trình của em", "Em đã đủ khả năng trở thành một Bá Khí Bách Khoa", "Em chỉ còn một nhiệm vụ...", "Bước qua cánh cửa đó nếu em sẵn sàng"})
@@ -83,7 +83,7 @@ public class GameStateManager {
 					.withEnemies(
 						new LevelData.EnemyData(EnemyFactory.BOSS, 300, 90)
 					)
-					.addSound("/Music/boss_fight_music.wav"),
+					.addSound("/Music/boss_fight_music.m4a"),
 			new LevelData("/Maps/level1-0.map", "/Tilesets/sunny_tileset.png", "/Backgrounds/menubg.png",
 					50, 90, "/Sprites/NPC/npc_mr_turtle_clapping.png", 4, 300, 160, new String[] {"Chúc mừng em", "Thầy đã luôn tin tường vào em", "Em đã trở thành một Bá Khí Bách Khoa","Để chuẩn bị cho hành trình tiếp theo...", "Em sẽ cần thứ này"})		
 					.withNpc("/Sprites/NPC/npc_elephant_clapping.png", 4, 50, 160, "Cậu bá khí quá!!!!", "Chúc mừng!!")
@@ -92,7 +92,7 @@ public class GameStateManager {
 					.withNpcReward("/Props/prize.png", "Lăn nách")
 					.withNpcPortal()
 					.withReturnToMenu()
-					.addSound("/Music/background_music_happy.wav")
+					.addSound("/Music/background_music_happy.m4a")
 		};
 		for (LevelData d : levels){
 			gameStates.add(new LevelState(this, d));

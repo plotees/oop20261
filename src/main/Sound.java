@@ -71,15 +71,12 @@ public class Sound {
 	}
 
 	private static void applyVolume(Clip clip) {
-		if (VOLUME < 0.0f || VOLUME > 1.0f) {
-			throw new IllegalStateException("Sound volume must be between 0.0 and 1.0");
-		}
 		if (!clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
 			throw new IllegalStateException("Audio clip does not support volume control");
 		}
 
 		FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-		float decibels = VOLUME == 0.0f ? gain.getMinimum() : (float) (20.0 * Math.log10(VOLUME));
+		float decibels = (float) (20.0 * Math.log10(VOLUME));
 		gain.setValue(Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), decibels)));
 	}
 
@@ -146,20 +143,5 @@ public class Sound {
 			voice.close();
 			throw e;
 		}
-	}
-
-	public static void main(String args[]) throws Exception {
-		URL url1 = Sound.class.getResource("/Music/player_claw.m4a");
-		if (url1 == null) {
-			throw new IOException("Missing sound resource: /Music/player_claw.m4a");
-		}
-		Sound soundtrack = new Sound(url1);
-		soundtrack.play();
-		soundtrack.loop();
-		try {
-			Thread.sleep(0);
-		} catch (InterruptedException ie) {
-		}
-		soundtrack.stop();
 	}
 }

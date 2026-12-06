@@ -151,6 +151,8 @@ public class Enemy3 extends Enemy {
 	}
 
 	private void spawnFireBall(Player p) {
+		playAttackSound();
+
 		// aim at the player, a bit ahead of the direction they're facing
 		double targetX = p.getx() + (p.isFacingRight() ? aimLead : -aimLead);
 		double targetY = p.gety();

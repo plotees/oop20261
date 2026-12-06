@@ -1,13 +1,17 @@
 package gameState;
 
+import main.Sound;
 import tilemap.Background;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.io.IOException;
+import java.net.URL;
 
 public class MenuState extends GameState {
 
 	private Background bg;
+	private Sound menuMusic;
 
 	private int currentChoice = 0;
 	private String[] options = { "Start", "Help", "Quit" };
@@ -37,6 +41,24 @@ public class MenuState extends GameState {
 	}
 
 	public void init() {
+		if (menuMusic == null) {
+			URL resource = getClass().getResource("/Music/background_music_happy.wav");
+			if (resource == null) {
+				throw new IllegalStateException("Missing menu soundtrack: /Music/background_music_happy.wav");
+			}
+			try {
+				menuMusic = new Sound(resource);
+			} catch (IOException e) {
+				throw new IllegalStateException("Could not load menu soundtrack", e);
+			}
+		}
+		menuMusic.loop();
+	}
+
+	public void stopMusic() {
+		if (menuMusic != null) {
+			menuMusic.stop();
+		}
 	}
 
 	public void update() {

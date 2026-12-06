@@ -1,5 +1,6 @@
 package entity;
 
+import main.Sound;
 import tilemap.Tile;
 import tilemap.TileMap;
 
@@ -74,6 +75,8 @@ public class Boss extends Enemy {
 	private long lastFlinchTime;
 
 	private ArrayList<EnemyFireBall> fireBalls = new ArrayList<EnemyFireBall>();
+	private Sound dashAttackSound;
+	private Sound fireballSound;
 
 	public Boss(TileMap tm) {
 		super(tm, "/Sprites/Enemies/boss.png", FRAMES, 96, 96);
@@ -102,6 +105,11 @@ public class Boss extends Enemy {
 		lastDashTime = now;
 		lastShotTime = now;
 		lastFlinchTime = now - FLINCH_GUARD * 1000000L;
+	}
+
+	public void setAttackSounds(Sound dashAttackSound, Sound fireballSound) {
+		this.dashAttackSound = dashAttackSound;
+		this.fireballSound = fireballSound;
 	}
 
 	// ---------- helpers ----------
@@ -272,6 +280,9 @@ public class Boss extends Enemy {
 				dashHit = false;
 				dashMoving = false;
 				setAction(DASH);
+				if (dashAttackSound != null) {
+					dashAttackSound.play();
+				}
 			} else {
 				walkToward();
 			}
@@ -300,6 +311,9 @@ public class Boss extends Enemy {
 		EnemyFireBall fb = new EnemyFireBall(tileMap, Math.cos(angle) * speed, Math.sin(angle) * speed);
 		fb.setPosition(ox, oy);
 		fireBalls.add(fb);
+		if (fireballSound != null) {
+			fireballSound.play();
+		}
 	}
 
 	// ---------- collision ----------

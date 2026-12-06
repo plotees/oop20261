@@ -2,7 +2,7 @@ package gameState;
 
 public class LevelData {
 	//init fields
-    public String map, tileset, background;
+    public String map, tileset, background, soundtrack;
 	public int playerX, playerY;
 	public String npcSprite;
 	public int npcFrames, npcX, npcY;
@@ -57,6 +57,11 @@ public class LevelData {
 	}
 	public LevelData withProps(PropData... props) {
 		this.props = props;
+		return this;
+	}
+
+	public LevelData addSound(String soundtrack) {
+		this.soundtrack = soundtrack;
 		return this;
 	}
 

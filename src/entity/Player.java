@@ -1,5 +1,6 @@
 package entity;
 
+import main.Sound;
 import tilemap.*;
 
 import java.util.ArrayList;
@@ -28,6 +29,8 @@ public class Player extends MapObject {
 	private boolean firing;
 	private int fireCost;
 	private int fireBallDamage;
+	private Sound fireballSound;
+	private Sound hurtSound;
 	private double healthRegenPerSecond = 2;
 	private double fireRegenPerSecond = 6;
 	private long lastRegenTime;
@@ -143,6 +146,14 @@ public class Player extends MapObject {
 		// start a little in front of the player, at the same height
 		fb.setPosition(facingRight ? x + 15 : x - 15, y);
 		fireBalls.add(fb);
+		if (fireballSound != null) {
+			fireballSound.play();
+		}
+	}
+
+	public void setSoundEffects(Sound fireballSound, Sound hurtSound) {
+		this.fireballSound = fireballSound;
+		this.hurtSound = hurtSound;
 	}
 
 	// only one action at a time: ignore the request if another is in progress
@@ -150,11 +161,13 @@ public class Player extends MapObject {
 		return dashing || scratching || firing;
 	}
 
-	public void setDashing() {
+	public boolean setDashing() {
 		if (!isBusy() && fire >= dashCost) {
 			fire -= dashCost;
 			dashing = true;
+			return true;
 		}
+		return false;
 	}
 
 	public void setFiring() {
@@ -164,12 +177,14 @@ public class Player extends MapObject {
 		}
 	}
 
-	public void setScratching() {
+	public boolean setScratching() {
 		if (!isBusy() && fire >= scratchCost) {
 			fire -= scratchCost;
 			scratching = true;
 			scratchHits.clear();
+			return true;
 		}
+		return false;
 	}
 
 	public boolean isDead() {
@@ -190,6 +205,9 @@ public class Player extends MapObject {
 		}
 		flinching = true;
 		flinchTimer = System.nanoTime();
+		if (hurtSound != null) {
+			hurtSound.play();
+		}
 	}
 
 	private Rectangle getScratchRectangle() {

@@ -1,5 +1,6 @@
 package entity;
 
+import main.Sound;
 import tilemap.*;
 
 import java.awt.*;
@@ -12,6 +13,7 @@ public class NPC extends MapObject {
 	private String[] dialogue;
 	private int dialogueIndex;
 	private boolean talking;
+	private Sound dialogueSound;
 
 	private int wanderDir; 
 	private long wanderTimer;
@@ -57,6 +59,10 @@ public class NPC extends MapObject {
 		return talking;
 	}
 
+	public void setDialogueSound(Sound dialogueSound) {
+		this.dialogueSound = dialogueSound;
+	}
+
 	public void interact() {
 		if (!talking) {
 			talking = true;
@@ -65,7 +71,11 @@ public class NPC extends MapObject {
 			dialogueIndex++;
 			if (dialogueIndex >= dialogue.length) {
 				talking = false; // conversation finished
+				return;
 			}
+		}
+		if (dialogueSound != null) {
+			dialogueSound.play();
 		}
 	}
 

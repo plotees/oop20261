@@ -77,6 +77,7 @@ public class Enemy2 extends Enemy {
 			dashHit = false;
 			dashMoving = false;
 			setAction(DASH_ATTACK);
+			playAttackSound();
 		} else if (dist > dashTriggerRange) {
 			dx = facingRight ? moveSpeed : -moveSpeed;
 			setAction(MOVE);

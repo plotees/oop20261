@@ -1,5 +1,6 @@
 package entity;
 
+import main.Sound;
 import tilemap.TileMap;
 
 import java.awt.Graphics2D;
@@ -28,6 +29,7 @@ public abstract class Enemy extends MapObject {
 	protected int maxHealth;
 	protected int attackDamage;
 	protected boolean flying;
+	private Sound attackSound;
 
 	// AI tuning
 	protected int damageAction = DAMAGE;
@@ -89,6 +91,16 @@ public abstract class Enemy extends MapObject {
 
 	public boolean shouldRemove() {
 		return remove;
+	}
+
+	public void setAttackSound(Sound attackSound) {
+		this.attackSound = attackSound;
+	}
+
+	protected void playAttackSound() {
+		if (attackSound != null) {
+			attackSound.play();
+		}
 	}
 
 	protected void setAction(int action) {
@@ -156,6 +168,7 @@ public abstract class Enemy extends MapObject {
 					slashing = true;
 					slashHit = false;
 					setAction(SLASH);
+					playAttackSound();
 				} else {
 					setAction(IDLE);
 				}

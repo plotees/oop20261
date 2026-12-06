@@ -1,52 +1,151 @@
 package main;
-/*
-import java.io.FileInputStream;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
-import sun.audio.AudioData;
-import sun.audio.AudioDataStream;
-import sun.audio.AudioPlayer;
-import sun.audio.AudioStream;
-import sun.audio.ContinuousAudioDataStream;
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
-@SuppressWarnings("all")
-public class Sound implements java.applet.AudioClip {
+public class Sound {
 
-	private AudioData audiodata;
-	private AudioDataStream audiostream;
-	private ContinuousAudioDataStream continuousaudiostream;
+	private static final float VOLUME = 0.5f;
 
+	private final AudioFormat format;
+	private final byte[] audioData;
+	private final Clip primaryClip;
+	private final List<Clip> overlappingClips = new ArrayList<Clip>();
+	private boolean looping;
 	static int length;
 
-	public Sound(URL url) throws java.io.IOException {
-		audiodata = new AudioStream(url.openStream()).getData();
-		audiostream = null;
-		continuousaudiostream = null;
+	public Sound(URL url) throws IOException {
+		AudioFormat loadedFormat;
+		byte[] loadedAudioData;
+		try (AudioInputStream input = AudioSystem.getAudioInputStream(url)) {
+			loadedFormat = input.getFormat();
+			loadedAudioData = readAudioData(input);
+		} catch (UnsupportedAudioFileException e) {
+			throw new IOException("Unable to load audio from URL: " + url, e);
+		}
+		format = loadedFormat;
+		audioData = loadedAudioData;
+		try {
+			primaryClip = createClip();
+		} catch (LineUnavailableException e) {
+			throw new IOException("Unable to open audio from URL: " + url, e);
+		}
 	}
 
-	public Sound(String soundtrack) throws java.io.IOException {
-		FileInputStream fis = new FileInputStream(soundtrack);
-		AudioStream audioStream = new AudioStream(fis);
-		audiodata = audioStream.getData();
-		audiostream = null;
-		continuousaudiostream = null;
+	public Sound(String soundtrack) throws IOException {
+		this(new File(soundtrack).toURI().toURL());
 	}
 
-	public void play() {
-		audiostream = new AudioDataStream(audiodata);
-		AudioPlayer.player.start(audiostream);
+	private static byte[] readAudioData(AudioInputStream input) throws IOException {
+		ByteArrayOutputStream output = new ByteArrayOutputStream();
+		byte[] buffer = new byte[8192];
+		int bytesRead;
+		while ((bytesRead = input.read(buffer)) != -1) {
+			output.write(buffer, 0, bytesRead);
+		}
+		return output.toByteArray();
 	}
 
-	public void loop() {
-		continuousaudiostream = new ContinuousAudioDataStream(audiodata);
-		AudioPlayer.player.start(continuousaudiostream);
+	private Clip createClip() throws LineUnavailableException {
+		Clip clip = AudioSystem.getClip();
+		try {
+			clip.open(format, audioData, 0, audioData.length);
+			applyVolume(clip);
+			return clip;
+		} catch (LineUnavailableException | RuntimeException e) {
+			clip.close();
+			throw e;
+		}
 	}
 
-	public void stop() {
-		if (audiostream != null)
-			AudioPlayer.player.stop(audiostream);
-		if (continuousaudiostream != null)
-			AudioPlayer.player.stop(continuousaudiostream);
+	private static void applyVolume(Clip clip) {
+		if (VOLUME < 0.0f || VOLUME > 1.0f) {
+			throw new IllegalStateException("Sound volume must be between 0.0 and 1.0");
+		}
+		if (!clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+			throw new IllegalStateException("Audio clip does not support volume control");
+		}
+
+		FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+		float decibels = VOLUME == 0.0f ? gain.getMinimum() : (float) (20.0 * Math.log10(VOLUME));
+		gain.setValue(Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), decibels)));
+	}
+
+	public synchronized void play() {
+		if (looping) {
+			stop();
+		}
+		if (primaryClip.isRunning()) {
+			playOverlappingVoice();
+		} else {
+			primaryClip.setFramePosition(0);
+			primaryClip.start();
+		}
+	}
+
+	public synchronized void loop() {
+		stop();
+		looping = true;
+		primaryClip.loop(Clip.LOOP_CONTINUOUSLY);
+	}
+
+	public synchronized void stop() {
+		looping = false;
+		primaryClip.stop();
+		primaryClip.setFramePosition(0);
+		Clip[] clips;
+		synchronized (overlappingClips) {
+			clips = overlappingClips.toArray(new Clip[overlappingClips.size()]);
+			overlappingClips.clear();
+		}
+		for (Clip activeClip : clips) {
+			if (activeClip.isOpen()) {
+				activeClip.stop();
+				activeClip.close();
+			}
+		}
+	}
+
+	private void playOverlappingVoice() {
+		final Clip voice;
+		try {
+			voice = createClip();
+		} catch (LineUnavailableException e) {
+			throw new IllegalStateException("Could not start sound playback", e);
+		}
+
+		synchronized (overlappingClips) {
+			overlappingClips.add(voice);
+		}
+		voice.addLineListener(event -> {
+			if (event.getType() == javax.sound.sampled.LineEvent.Type.STOP) {
+				synchronized (overlappingClips) {
+					overlappingClips.remove(voice);
+				}
+				voice.close();
+			}
+		});
+		try {
+			voice.start();
+		} catch (RuntimeException e) {
+			synchronized (overlappingClips) {
+				overlappingClips.remove(voice);
+			}
+			voice.close();
+			throw e;
+		}
 	}
 
 	public static void main(String args[]) throws Exception {
@@ -54,24 +153,10 @@ public class Sound implements java.applet.AudioClip {
 		Sound soundtrack = new Sound(url1);
 		soundtrack.play();
 		soundtrack.loop();
-		try { // Delay for loop
+		try {
 			Thread.sleep(0);
 		} catch (InterruptedException ie) {
 		}
 		soundtrack.stop();
 	}
 }
-
-/*
- * import sun.audio.*; import java.io.*;
- * 
- * public class Sound {
- * 
- * public static void music() { AudioPlayer player = AudioPlayer.player;
- * AudioStream stream; AudioData data; ContinuousAudioDataStream loop = null;
- * 
- * try { stream = new AudioStream( new FileInputStream(
- * "C:/Users/Eman/workspace/2D_Platformer/Resources/Music/soundtrack.wav"));
- * data = stream.getData(); loop = new ContinuousAudioDataStream(data); } catch
- * (Exception e) { e.printStackTrace(); } player.start(loop); } }
- */

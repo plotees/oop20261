@@ -6,16 +6,30 @@ import entity.*;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class LevelState extends GameState {
 
 	private final LevelData data;
+	private static final Map<String, Sound> SOUND_CACHE = new HashMap<String, Sound>();
 
 	private TileMap tileMap;
 	private Background bg;
 	private HUD hud;
 	private Player player;
+	private Sound clawSound;
+	private Sound dashSound;
+	private Sound playerFireballSound;
+	private Sound playerHurtSound;
+	private Sound enemy1SlashSound;
+	private Sound enemy2SlashSound;
+	private Sound enemy3FireballSound;
+	private Sound dialogueSound;
+	private Sound soundtrack;
 	private NPC npc;
 	private ArrayList<NPC> extraNpcs;
 	private ArrayList<Prop> props;
@@ -61,20 +75,33 @@ public class LevelState extends GameState {
 
 		bg = new Background(data.background, 0.1);
 
+		clawSound = loadSound("/Music/player_claw.wav");
+		dashSound = loadSound("/Music/player_dash.wav");
+		playerFireballSound = loadSound("/Music/player_fireball.wav");
+		playerHurtSound = loadSound("/Music/player_hurt.wav");
+		enemy1SlashSound = loadSound("/Music/ghost_slash.wav");
+		enemy2SlashSound = loadSound("/Music/book_attack.wav");
+		enemy3FireballSound = loadSound("/Music/bird_fireball.wav");
+		dialogueSound = loadSound("/Music/game-text-dialogue-sound-effect.wav");
+
 		player = new Player(tileMap);
+		player.setSoundEffects(playerFireballSound, playerHurtSound);
 		player.setPosition(data.playerX, data.playerY);
 		tileMap.snapTo(GamePanel.WIDTH / 2 - data.playerX, GamePanel.HEIGHT / 2 - data.playerY);
 		hud = new HUD(player);
 
 		if (data.hasNpc()) {
 			npc = new NPC(tileMap, data.npcSprite, data.npcFrames, data.npcDialogue);
+			npc.setDialogueSound(dialogueSound);
 			npc.setPosition(data.npcX, data.npcY);
 		} else {
 			npc = null;
 		}
+
 		extraNpcs = new ArrayList<NPC>();
 		for (LevelData.NpcData nd : data.extraNpcs) {
 			NPC n = new NPC(tileMap, nd.sprite, nd.frames, nd.dialogue);
+			n.setDialogueSound(dialogueSound);
 			n.setPosition(nd.x, nd.y);
 			extraNpcs.add(n);
 		}
@@ -97,6 +124,15 @@ public class LevelState extends GameState {
 		enemies = new ArrayList<Enemy>();
 		for (LevelData.EnemyData ed : data.enemies) {
 			Enemy e = EnemyFactory.create(ed.type, tileMap);
+			if (e instanceof Enemy1) {
+				e.setAttackSound(enemy1SlashSound);
+			} else if (e instanceof Enemy2) {
+				e.setAttackSound(enemy2SlashSound);
+			} else if (e instanceof Enemy3) {
+				e.setAttackSound(enemy3FireballSound);
+			} else if (e instanceof Boss) {
+				((Boss) e).setAttackSounds(enemy2SlashSound, enemy3FireballSound);
+			}
 			e.setPosition(ed.x, ed.y);
 			enemies.add(e);
 		}
@@ -111,6 +147,42 @@ public class LevelState extends GameState {
 				it.setPosition(data.itemX, data.itemY);
 				item = it;
 			}
+		}
+	}
+
+	private Sound loadSound(String resourcePath) {
+		synchronized (SOUND_CACHE) {
+			Sound sound = SOUND_CACHE.get(resourcePath);
+			if (sound != null) {
+				return sound;
+			}
+			URL resource = getClass().getResource(resourcePath);
+			if (resource == null) {
+				throw new IllegalStateException("Missing sound resource: " + resourcePath);
+			}
+			try {
+				sound = new Sound(resource);
+				SOUND_CACHE.put(resourcePath, sound);
+				return sound;
+			} catch (IOException e) {
+				throw new IllegalStateException("Could not load sound resource: " + resourcePath, e);
+			}
+		}
+	}
+
+	public void startSoundtrack() {
+		if (data.soundtrack == null) {
+			return;
+		}
+		if (soundtrack == null) {
+			soundtrack = loadSound(data.soundtrack);
+		}
+		soundtrack.loop();
+	}
+
+	public void stopSoundtrack() {
+		if (soundtrack != null) {
+			soundtrack.stop();
 		}
 	}
 
@@ -327,6 +399,7 @@ public class LevelState extends GameState {
 		}
 		if (player.isDead()) {
 			init();
+			startSoundtrack();
 			return;
 		}
 
@@ -464,11 +537,15 @@ public class LevelState extends GameState {
 
 		if (k == KeyEvent.VK_J && !jHeld) {
 			jHeld = true;
-			player.setDashing();
+			if (player.setDashing()) {
+				dashSound.play();
+			}
 		}
 		if (k == KeyEvent.VK_K && !kHeld) {
 			kHeld = true;
-			player.setScratching();
+			if (player.setScratching()) {
+				clawSound.play();
+			}
 		}
 		if (k == KeyEvent.VK_L && !lHeld) {
 			lHeld = true;

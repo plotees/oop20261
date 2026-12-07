@@ -32,7 +32,7 @@ public class Enemy2 extends Enemy {
 		maxFallSpeed = 4.0;
 
 		health = maxHealth = 60;
-		attackDamage = 12;
+		attackDamage = 20;
 
 		// ms per frame, per action: IDLE, MOVE, DASH_ATTACK, DAMAGE, PERISH
 		delays = new long[] { 150, 100, 110, 100, 120 };

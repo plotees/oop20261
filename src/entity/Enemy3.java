@@ -52,7 +52,7 @@ public class Enemy3 extends Enemy {
 		moveSpeed = 1.0;
 
 		health = maxHealth = 30;
-		attackDamage = 10; // fireball damage
+		attackDamage = 30; // fireball damage
 
 		sightRange = 180;
 		sightHeight = 140; // it's usually above the player, so be generous vertically
